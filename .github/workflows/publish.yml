@@ -1,0 +1,43 @@
+# Publishes the package to npm with a provenance statement when a version tag is pushed,
+# for example by creating the release "0.1.0" on GitHub. The tag must match the version in
+# package.json. n8n requires this kind of publishing for verified community nodes.
+#
+# npm authentication:
+# - First release: repository secret NPM_TOKEN (granular token, read and write).
+# - Later: npm Trusted Publisher for this repository and publish.yml, then delete NPM_TOKEN.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: 'npm ci'
+
+      - name: Release
+        # In GitHub Actions, n8n-node release runs lint and build, then npm publish with provenance.
+        run: |
+          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
