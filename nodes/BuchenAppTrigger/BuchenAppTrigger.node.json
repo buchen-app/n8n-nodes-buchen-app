@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-buchen-app.buchenAppTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Productivity"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://buchen.app/integrationen/api/en"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/buchen-app/n8n-nodes-buchen-app#readme"
+			}
+		]
+	}
+}
