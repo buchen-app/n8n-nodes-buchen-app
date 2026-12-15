@@ -4,12 +4,16 @@ n8n community nodes for [buchen.app](https://buchen.app), online booking for sma
 Start workflows when customers book, cancel or move appointments, and create bookings and customers
 from other apps.
 
+Verified by n8n: [buchen.app](https://n8n.io/integrations/buchenapp/) and
+[buchen.app Trigger](https://n8n.io/integrations/buchenapp-trigger/) on n8n.io.
+
 [Installation](#installation) · [Credentials](#credentials) · [Nodes](#nodes) ·
 [Example workflows](#example-workflows) · [Compatibility](#compatibility) · [Resources](#resources)
 
 ## Installation
 
-In n8n, open **Settings > Community Nodes**, select **Install** and enter `n8n-nodes-buchen-app`.
+In n8n, open the nodes panel, search for **buchen.app** and select **Install**. Or open
+**Settings > Community Nodes**, select **Install** and enter `n8n-nodes-buchen-app`.
 See the [n8n guide for community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
 
 ## Credentials
@@ -94,6 +98,9 @@ business enables them on the key. The business decides which tools receive its d
 
 ## Resources
 
+- [buchen.app on n8n.io](https://n8n.io/integrations/buchenapp/)
+- [buchen.app Trigger on n8n.io](https://n8n.io/integrations/buchenapp-trigger/)
+- [Setup guide in German](https://buchen.app/integrationen/n8n)
 - [API documentation](https://buchen.app/integrationen/api/en)
 - [n8n community nodes](https://docs.n8n.io/integrations/#community-nodes)
 - Questions: dev@buchen.app
